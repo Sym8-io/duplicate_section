@@ -43,6 +43,8 @@
 				
 				$c = Administration::instance()->getPageCallback();
 				
+				$c['context'][0] = $c['context'][0] ?? null;
+
 				// when editing a section
 				if ($c['driver'] == 'blueprintssections' && $c['context'][0] == 'edit') {
 					
@@ -113,6 +115,8 @@
 
 			self::appendElementBelowView($context);
 			
+			$_POST['action'] = $_POST['action'] ?? null;
+
 			// if the clone button was hit
 			if (is_array($_POST['action']) && isset($_POST['action']['clone'])) {
 				$c = Administration::instance()->getPageCallback();
